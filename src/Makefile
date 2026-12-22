@@ -479,6 +479,19 @@ cutlass_examples_ampere_gemm_streamk:
 	cp cuda/cutlass-bench/build/examples/47_ampere_gemm_universal_streamk/47_ampere_gemm_universal_streamk $(BINDIR)/$(BINSUBDIR)/gemm_streamk_1k_12k_4k
 	cp cuda/cutlass-bench/build/examples/47_ampere_gemm_universal_streamk/47_ampere_gemm_universal_streamk $(BINDIR)/$(BINSUBDIR)/gemm_streamk_4k_12k_4k
 
+cutlass_examples_fused_multi_head_attention:
+	mkdir -p $(BINDIR)/$(BINSUBDIR)/
+	git submodule init && git submodule update
+	$(SETENV) mkdir -p cuda/cutlass-bench/build && cd cuda/cutlass-bench/build && cmake .. -DUSE_GPGPUSIM=1 -DCUTLASS_NVCC_ARCHS=80 && cd ./examples/41_fused_multi_head_attention && $(MAKE) 41_fused_multi_head_attention
+	echo $(BINDIR)
+	cp cuda/cutlass-bench/build/examples/41_fused_multi_head_attention/41_fused_multi_head_attention_fixed_seqlen $(BINDIR)/$(BINSUBDIR)/fused_mha_4k_4k_56_56_128_1
+	cp cuda/cutlass-bench/build/examples/41_fused_multi_head_attention/41_fused_multi_head_attention_fixed_seqlen $(BINDIR)/$(BINSUBDIR)/fused_mha_1_4k_56_56_128_32
+	cp cuda/cutlass-bench/build/examples/41_fused_multi_head_attention/41_fused_multi_head_attention_fixed_seqlen $(BINDIR)/$(BINSUBDIR)/fused_mha_4k_4k_128_128_64_1
+	cp cuda/cutlass-bench/build/examples/41_fused_multi_head_attention/41_fused_multi_head_attention_fixed_seqlen $(BINDIR)/$(BINSUBDIR)/fused_mha_1_4k_128_128_64_32
+	cp cuda/cutlass-bench/build/examples/41_fused_multi_head_attention/41_fused_multi_head_attention_fixed_seqlen $(BINDIR)/$(BINSUBDIR)/fused_mha_4k_4k_128_128_32_1
+	cp cuda/cutlass-bench/build/examples/41_fused_multi_head_attention/41_fused_multi_head_attention_fixed_seqlen $(BINDIR)/$(BINSUBDIR)/fused_mha_1_4k_128_128_32_64
+
+
 # Maybe we should use submodules for this - but I have heard a lot of horor stories about these..
 # For now - lets just clone if we don't have it and set the SHA we want.
 heterosync:
